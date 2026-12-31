@@ -38,6 +38,7 @@ scrcpy %scrcpyargs% --keyboard=uhid --mouse=uhid --gamepad=uhid
 goto menu
 :nohid
 %wake%
+call :notice
 scrcpy %scrcpyargs%
 goto menu
 :wireless
