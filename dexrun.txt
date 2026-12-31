@@ -1,0 +1,13 @@
+set up the phone for dex windows:
+adb shell settings put global enable_freeform_support 1
+adb shell settings put global force_desktop_mode_on_external_displays 1
+adb shell settings put global force_resizable_activities 1
+adb shell settings put global enable_non_resizable_multi_window 1
+adb reboot
+
+run the dex:
+scrcpy --stay-awake --max-fps=60 --video-codec=h265 --video-bit-rate=8M --keyboard=uhid --mouse=uhid --new-display=1920x1080/160
+
+after you are done with it:
+adb shell settings delete global overlay_display_devices
+
