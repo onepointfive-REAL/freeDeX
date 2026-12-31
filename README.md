@@ -1,5 +1,7 @@
 # freeDeX
-A DeX screen for windows. Works on unsupported devices. (like the Galaxy A15, tested)
+A DeX screen for windows. Works on unsupported devices. (like the Galaxy A15, tested on One UI 8.0)
+
+Samsung tried to hide DeX on cheaper devices, but I dug it out.
 
 Get the latest copy of scrcpy and add the freeDeX files to scrcpy.
 
