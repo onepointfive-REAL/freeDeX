@@ -1,4 +1,3 @@
-set up the phone for dex windows:
 adb shell settings put global enable_freeform_support 1
 adb shell settings put global force_desktop_mode_on_external_displays 1
 adb shell settings put global force_resizable_activities 1
