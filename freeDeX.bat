@@ -105,19 +105,19 @@ if errorlevel 1 (
 echo.
 echo Menu:
 if %ANDROID_SDK% GEQ 28 (
-    echo 1. Launch scrcpy with capture HID devices
+    echo 1. Launch scrcpy with HID device capture
 ) else (
-    echo 1. Launch scrcpy with capture HID devices ^(device is lower than android 9, so disabled^)
+    echo 1. Launch scrcpy with HID device capture ^(connected device is lower than android 9, so disabled^)
 )
-echo 2. Launch scrcpy without capture HID devices
+echo 2. Launch scrcpy without HID device capture
 if /i "%DEVICE_BRAND%"=="samsung" (
     echo 3. Launch DeX wireless connect screen
 ) else (
-    echo 3. Launch DeX wireless connect screen ^(device is not Samsung, so disabled^)
+    echo 3. Launch DeX wireless connect screen ^(connected device is not Samsung, so disabled^)
 )
 echo 4. Exit
-set selection=0
-set /p selection=Select: 
+set "selection="
+set /p selection=Selection: 
 if "%selection%"=="1" (goto hid) ELSE goto check1
 :check1
 if "%selection%"=="2" (goto nohid) ELSE goto check2
@@ -139,7 +139,7 @@ if %ANDROID_SDK% GEQ 28 (
 ) else (
     cls
     echo.
-    echo Old android version...
+    echo The connected device is running an older version of Android!
     echo.
     pause
 )
@@ -153,7 +153,7 @@ goto menu
 
 :wireless
 if /i not "%DEVICE_BRAND%"=="samsung" (
-    echo This is not a Samsung device!
+    echo The connected device is not a Samsung device!
     pause
     goto menu
 )
