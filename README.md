@@ -61,7 +61,12 @@ You can also run `freedex` from a terminal in the scrcpy folder.
 
 ## Uninstall / undo
 
-To remove the settings added during setup, run these in the scrcpy folder:
+To remove the settings added during setup, double-click **`setup.bat`** in the scrcpy folder, and choose `2. Delete desktop mode settings`. Your device will reboot when it's done.
+
+<details>
+<summary>Prefer to run the commands yourself?</summary><br>
+
+Double-click `open_a_terminal_here.bat`, then run these one at a time:
 
 ```
 adb shell settings delete global enable_freeform_support
