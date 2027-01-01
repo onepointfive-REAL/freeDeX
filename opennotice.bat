@@ -2,6 +2,8 @@
 setlocal
 cd /d "%~dp0"
 
+echo. > "notfirst.txt"
+
 adb wait-for-device
 
 powershell -NoProfile -Command "$adb = Join-Path (Get-Location) 'adb.exe'; $dump = (& $adb shell dumpsys display) -join [char]10; $m = [regex]::Match($dump, 'DisplayInfo\{\x22scrcpy[^\x22]*\x22, displayId (\d+)'); if (-not $m.Success) { Write-Host 'scrcpy display not found!'; exit 1 }; $id = $m.Groups[1].Value; Write-Host ('Found scrcpy display: ' + $id); $s = Get-Content -Raw -LiteralPath '%~f0'; $html = (($s -split '(?ms)^:HTMLSTART\r?\n',2)[1] -split '(?m)^:HTMLEND\s*$',2)[0].Trim(); $q = [string][char]39; $url = $q + 'data:text/html,' + [uri]::EscapeDataString($html).Replace($q, [uri]::HexEscape([char]39)) + $q; & $adb shell am start --display $id -a android.intent.action.VIEW -t text/html -n com.android.htmlviewer/.HTMLViewerActivity -d $url"
@@ -13,6 +15,7 @@ exit /b
 <html>
 <head>
 <title>FreeDeX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 body { font-family: Arial; text-align: center; background: #202020; color: white; padding: 30px; }
 h1 { color: #64b5f6; }
