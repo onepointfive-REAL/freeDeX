@@ -3,15 +3,51 @@
 cd /d "%~dp0"
 
 set "wake=adb shell input keyevent KEYCODE_WAKEUP"
-set "extras=--no-terminal-title --disable-screensaver --no-mipmaps"
-set "scrcpyargs=--stay-awake --turn-screen-off --keep-active --max-fps=60 --video-codec=h264 --video-bit-rate=32M --video-buffer=0 %extras%"
+set "clientsideargs=--no-terminal-title --disable-screensaver --no-mipmaps"
+set "scrcpyargs=--stay-awake --turn-screen-off --keep-active --max-fps=60 --video-codec=h264 --video-bit-rate=32M --video-buffer=0 %clientsideargs%"
 
 title freeDeX v1.1
 echo.
 echo freeDeX v1.1 - Powered by scrcpy
 echo.
+
+if not exist "adb.exe" if not exist "scrcpy.exe" (
+    echo ERROR: adb.exe and scrcpy.exe are both missing!
+    echo Make sure freeDeX is inside the extracted scrcpy folder.
+    pause
+    exit /b 1
+)
+
+if not exist "adb.exe" (
+    echo ERROR: adb.exe not found!
+    echo Make sure freeDeX is inside the scrcpy folder.
+    pause
+    exit /b 1
+)
+
+if not exist "scrcpy.exe" (
+    echo ERROR: scrcpy.exe not found!
+    echo Make sure you have extracted scrcpy correctly.
+    pause
+    exit /b 1
+)
+
+if not exist "opennotice.bat" (
+    echo WARNING: opennotice.bat not found!
+    echo The welcome notice will not work.
+    pause
+    echo.
+)
+
 echo Waiting for device...
 adb wait-for-device
+adb get-state >nul 2>&1
+if errorlevel 1 (
+    echo.
+    echo ERROR: ADB device is not ready or authorized!
+    pause
+    exit /b 1
+)
 echo.
 
 for /f "tokens=*" %%A in ('adb shell getprop ro.product.brand') do set "DEVICE_BRAND=%%A"
@@ -24,10 +60,17 @@ if not defined DEVICE_BRAND set "DEVICE_BRAND=Unknown"
 
 echo Device brand: %DEVICE_BRAND%
 
-for /f %%A in ('adb shell getprop ro.build.version.sdk') do set "ANDROID_SDK=%%A"
+for /f %%A in ('adb shell getprop ro.build.version.sdk 2^>nul') do set "ANDROID_SDK=%%A"
 
 if not defined ANDROID_SDK (
-    echo Failed to detect Android SDK version!
+    echo ERROR: Failed to detect Android SDK version!
+    pause
+    exit /b 1
+)
+
+echo(%ANDROID_SDK%| findstr /r "^[0-9][0-9]*$" >nul
+if errorlevel 1 (
+    echo ERROR: Invalid Android SDK version: %ANDROID_SDK%
     pause
     exit /b 1
 )
@@ -47,12 +90,18 @@ if %ANDROID_SDK% GEQ 29 (
 echo Device SDK: %ANDROID_SDK%
 
 echo.
-echo Deleting old displays...
-adb shell settings delete global overlay_display_devices
-echo.
 echo Done!
 
 :menu
+adb get-state >nul 2>&1
+if errorlevel 1 (
+    echo.
+    echo ERROR: ADB device is not ready or authorized!
+    echo.
+    pause
+    cls
+    goto menu
+)
 echo.
 echo Menu:
 if %ANDROID_SDK% GEQ 28 (
@@ -86,7 +135,7 @@ goto menu
 if %ANDROID_SDK% GEQ 28 (
     %wake%
     call :notice
-    scrcpy %scrcpyargs% --keyboard=uhid --mouse=uhid --gamepad=uhid
+    scrcpy.exe %scrcpyargs% --keyboard=uhid --mouse=uhid --gamepad=uhid
 ) else (
     cls
     echo.
@@ -99,24 +148,29 @@ goto menu
 :nohid
 %wake%
 call :notice
-scrcpy %scrcpyargs%
+scrcpy.exe %scrcpyargs%
 goto menu
 
 :wireless
+if /i not "%DEVICE_BRAND%"=="samsung" (
+    echo This is not a Samsung device!
+    pause
+    goto menu
+)
+
 %wake%
-if /i "%DEVICE_BRAND%"=="samsung" (
-    adb shell am start -n com.sec.android.app.launcher/com.sec.android.desktopmode.activity.connectivity.ConnectivityActivity
-) else (
-    cls
-    echo.
-    echo Not Samsung...
-    echo.
+adb shell am start -n com.sec.android.app.launcher/com.sec.android.desktopmode.activity.connectivity.ConnectivityActivity
+
+if errorlevel 1 (
+    echo ERROR: Could not launch the DeX wireless screen.
     pause
 )
 goto menu
 
 :notice
-if not EXIST notfirst.txt (start /min cmd /c "timeout 5 >nul & opennotice.bat <nul")
-echo. > notfirst.txt
+if exist "opennotice.bat" if not exist "notfirst.txt" (
+    start /min cmd /c "timeout 5 >nul & opennotice.bat <nul"
+)
+exit /b
 
 :exit
