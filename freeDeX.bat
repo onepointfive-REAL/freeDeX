@@ -3,7 +3,7 @@
 cd /d "%~dp0"
 
 set "wake=adb shell input keyevent KEYCODE_WAKEUP"
-set "extras=--no-terminal-title --always-on-top --disable-screensaver --no-mipmaps"
+set "extras=--no-terminal-title --disable-screensaver --no-mipmaps"
 set "scrcpyargs=--stay-awake --turn-screen-off --keep-active --max-fps=60 --video-codec=h264 --video-bit-rate=32M --video-buffer=0 %extras%"
 
 title freeDeX v1.1
@@ -12,6 +12,17 @@ echo freeDeX v1.1 - Powered by scrcpy
 echo.
 echo Waiting for device...
 adb wait-for-device
+echo.
+
+for /f "tokens=*" %%A in ('adb shell getprop ro.product.brand') do set "DEVICE_BRAND=%%A"
+
+if not defined DEVICE_BRAND (
+    for /f "tokens=*" %%A in ('adb shell getprop ro.product.manufacturer') do set "DEVICE_BRAND=%%A"
+)
+
+if not defined DEVICE_BRAND set "DEVICE_BRAND=Unknown"
+
+echo Device brand: %DEVICE_BRAND%
 
 for /f %%A in ('adb shell getprop ro.build.version.sdk') do set "ANDROID_SDK=%%A"
 
@@ -33,9 +44,14 @@ if %ANDROID_SDK% GEQ 29 (
     set "scrcpyargs=%scrcpyargs% --display-ime-policy=hide --new-display=1600x900/160"
 )
 
+echo Device SDK: %ANDROID_SDK%
+
+echo.
 echo Deleting old displays...
 adb shell settings delete global overlay_display_devices
+echo.
 echo Done!
+
 :menu
 echo.
 echo Menu:
@@ -45,7 +61,11 @@ if %ANDROID_SDK% GEQ 28 (
     echo 1. Launch scrcpy with capture HID devices ^(device is lower than android 9, so disabled^)
 )
 echo 2. Launch scrcpy without capture HID devices
-echo 3. Launch DeX wireless connect screen
+if /i "%DEVICE_BRAND%"=="samsung" (
+    echo 3. Launch DeX wireless connect screen
+) else (
+    echo 3. Launch DeX wireless connect screen ^(device is not Samsung, so disabled^)
+)
 echo 4. Exit
 set selection=0
 set /p selection=Select: 
@@ -61,30 +81,42 @@ cls
 echo Invalid.
 pause
 goto menu
+
 :hid
 if %ANDROID_SDK% GEQ 28 (
     %wake%
     call :notice
     scrcpy %scrcpyargs% --keyboard=uhid --mouse=uhid --gamepad=uhid
-    goto menu
 ) else (
     cls
     echo.
     echo Old android version...
     echo.
     pause
-    goto menu
 )
+goto menu
+
 :nohid
 %wake%
 call :notice
 scrcpy %scrcpyargs%
 goto menu
+
 :wireless
 %wake%
-adb shell am start -n com.sec.android.app.launcher/com.sec.android.desktopmode.activity.connectivity.ConnectivityActivity
+if /i "%DEVICE_BRAND%"=="samsung" (
+    adb shell am start -n com.sec.android.app.launcher/com.sec.android.desktopmode.activity.connectivity.ConnectivityActivity
+) else (
+    cls
+    echo.
+    echo Not Samsung...
+    echo.
+    pause
+)
 goto menu
+
 :notice
 if not EXIST notfirst.txt (start /min cmd /c "timeout 5 >nul & opennotice.bat <nul")
 echo. > notfirst.txt
+
 :exit
