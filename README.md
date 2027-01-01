@@ -45,11 +45,9 @@ adb reboot
 </details>
 
 ### 4. Launch
-Once the phone has rebooted, unlock it, double-click `open_a_terminal_here.bat` and run:
+Once the phone has rebooted, unlock it and double-click **`freeDeX.bat`**.
 
-```
-freedex
-```
+You can also run `freedex` from a terminal in the scrcpy folder.
 
 ## Troubleshooting
 
