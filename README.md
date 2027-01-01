@@ -81,7 +81,6 @@ adb reboot
 When you're finished, you can turn USB debugging off and Auto Blocker back on.
 
 ## General scrcpy controls
-## Controls
 
 <details>
 <summary><b>Navigation & Device Buttons</b></summary>
