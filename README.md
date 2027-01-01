@@ -6,6 +6,10 @@ freeDeX runs DeX on a virtual display and shows it on your PC using scrcpy. Sams
 
 Tested on a Galaxy A15 running One UI 8.0. It may also work on other devices. Non-Samsung phones don't include DeX, so they would get their own Android desktop mode, if they have one.
 
+## Screenshot
+
+![freeDeX running Samsung DeX on a Galaxy A15](screenshots/samA15.webp)
+
 ## Requirements
 
 - A Windows PC
