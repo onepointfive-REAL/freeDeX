@@ -30,7 +30,7 @@ Extract scrcpy, then copy the freeDeX files into the scrcpy folder.
 With your phone connected, double-click **`setup.bat`** in the scrcpy folder. Your phone will reboot when it's done.
 
 <details>
-<summary>Prefer to run the commands yourself?</summary>
+<summary>Prefer to run the commands yourself?</summary><br>
 
 Double-click `open_a_terminal_here.bat`, then run these one at a time:
 
