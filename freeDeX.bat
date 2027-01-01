@@ -2,6 +2,8 @@
 
 cd /d "%~dp0"
 
+cls
+
 set "wake=adb shell input keyevent KEYCODE_WAKEUP"
 set "clientsideargs=--no-terminal-title --disable-screensaver --no-mipmaps"
 set "scrcpyargs=--stay-awake --turn-screen-off --keep-active --max-fps=60 --video-codec=h264 --video-bit-rate=32M --video-buffer=0 %clientsideargs%"
@@ -127,8 +129,10 @@ if "%selection%"=="3" (goto wireless) ELSE goto check3
 if "%selection%"=="4" (goto exit) ELSE goto check4
 :check4
 cls
+echo.
 echo Invalid.
 pause
+cls
 goto menu
 
 :hid
@@ -142,6 +146,7 @@ if %ANDROID_SDK% GEQ 28 (
     echo The connected device is running an older version of Android!
     echo.
     pause
+    cls
 )
 goto menu
 
@@ -153,8 +158,12 @@ goto menu
 
 :wireless
 if /i not "%DEVICE_BRAND%"=="samsung" (
+    cls
+    echo.
     echo The connected device is not a Samsung device!
+    echo.
     pause
+    cls
     goto menu
 )
 
