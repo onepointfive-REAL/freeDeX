@@ -1,4 +1,6 @@
 @echo off
+rem For the stubborn full screen apps.
+rem
 rem Run while the scrcpy desktop window is open. Ctrl+C stops it.
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
