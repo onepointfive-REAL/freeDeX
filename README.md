@@ -1,10 +1,10 @@
 # freeDeX
 
-**Real Samsung DeX in a window on your Windows PC, even on phones that don't officially support it.**
+**Real Samsung DeX in a window on your Windows PC, even on devices that don't officially support it.**
 
 freeDeX runs DeX on a virtual display and shows it on your PC using scrcpy. Samsung tried to hide DeX on cheaper devices, but I dug it out.
 
-Tested on a Galaxy A15 running One UI 8.0. It may also work on other devices. Non-Samsung phones don't include DeX, so they would get their own Android desktop mode, if they have one.
+Tested on a Galaxy A15 running One UI 8.0. It may also work on other devices. Non-Samsung devices don't include DeX, so they would get their own Android desktop mode, if they have one.
 
 ## Screenshot
 
@@ -14,7 +14,7 @@ Tested on a Galaxy A15 running One UI 8.0. It may also work on other devices. No
 
 - A Windows PC
 - The latest release of [scrcpy](https://github.com/Genymobile/scrcpy/releases)
-- An Android phone and a USB data cable
+- An Android device and a USB data cable
 
 ## Setup
 
@@ -22,16 +22,16 @@ Tested on a Galaxy A15 running One UI 8.0. It may also work on other devices. No
 Extract scrcpy, then copy the freeDeX files into the scrcpy folder.
 
 ### 2. Enable USB debugging
-1. Go to **Settings > About phone > Software information**.
+1. Go to **Settings > About device > Software information**.
 2. Tap **Build number** seven times to unlock Developer options.
 3. Open **Settings > Developer options** and turn on **USB debugging**.
-4. Connect your phone to the PC and tap **Allow** on the prompt.
+4. Connect your device to the PC and tap **Allow** on the prompt.
 
-> On Samsung phones, **Auto Blocker** may block this. If so, turn it off under
+> On Samsung devices, **Auto Blocker** may block this. If so, turn it off under
 > **Settings > Security and privacy**.
 
-### 3. Prepare your phone (one time only)
-With your phone connected, double-click **`setup.bat`** in the scrcpy folder. Your phone will reboot when it's done.
+### 3. Prepare your device (one time only)
+With your device connected, double-click **`setup.bat`** in the scrcpy folder, and choose `1. Enable desktop mode settings`. Your device will reboot when it's done.
 
 <details>
 <summary>Prefer to run the commands yourself?</summary><br>
@@ -49,14 +49,14 @@ adb reboot
 </details>
 
 ### 4. Launch
-Once the phone has rebooted, unlock it and double-click **`freeDeX.bat`**.
+Once the device has rebooted, unlock it and double-click **`freeDeX.bat`**.
 
 You can also run `freedex` from a terminal in the scrcpy folder.
 
 ## Troubleshooting
 
 - **Device not found:** run `adb devices`. If the list is empty, try another cable or USB port.
-- **Device shows as `unauthorized`:** unlock your phone and accept the debugging prompt.
+- **Device shows as `unauthorized`:** unlock your device and accept the debugging prompt.
 - **`freedex` not recognized in PowerShell:** run `.\freedex` instead.
 
 ## Uninstall / undo
