@@ -124,6 +124,6 @@ echo %FAILED_SETTING%
 echo.
 echo Reboot cancelled.
 pause
-exit /b 1
+goto exit
 
 :exit
