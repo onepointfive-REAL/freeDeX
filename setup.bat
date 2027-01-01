@@ -16,7 +16,7 @@ echo 3. Exit
 echo.
 
 set "selection="
-set /p "selection=Select: "
+set /p "selection=Selection: "
 
 if "%selection%"=="1" goto enable
 if "%selection%"=="2" goto delete
