@@ -1,4 +1,7 @@
 @echo off
+
+cd /d "%~dp0"
+
 set "wake=adb shell input keyevent KEYCODE_WAKEUP"
 set "extras=--no-terminal-title --always-on-top --disable-screensaver --no-mipmaps"
 set "scrcpyargs=--stay-awake --turn-screen-off --keep-active --max-fps=60 --video-codec=h264 --video-bit-rate=32M --video-buffer=0 %extras%"
