@@ -76,7 +76,101 @@ adb shell settings delete global enable_non_resizable_multi_window
 adb reboot
 ```
 
+</details>
+
 When you're finished, you can turn USB debugging off and Auto Blocker back on.
+
+## General scrcpy controls
+## Controls
+
+<details>
+<summary><b>Navigation & Device Buttons</b></summary>
+
+`ALT + H`: Home  
+`ALT + B`: Back  
+`ALT + Backspace`: Back  
+`ALT + S`: Multi-tasker (Recent Apps / App Switch)  
+`ALT + M`: Menu / Unlock screen  
+`ALT + P`: Power button  
+`ALT + O`: Turn physical screen off (keep mirroring)  
+`ALT + SHIFT + O`: Turn physical screen on  
+`ALT + UP`: Volume Up  
+`ALT + DOWN`: Volume Down  
+`ALT + R`: Rotate device screen  
+
+</details>
+
+<details>
+<summary><b>Notification & Settings Panels</b></summary>
+
+`ALT + N`: Expand notification panel  
+`ALT + N + N`: Expand quick settings panel (hold ALT, double-press N)  
+`ALT + SHIFT + N`: Collapse notification/settings panels  
+
+</details>
+
+<details>
+<summary><b>Window & Display</b></summary>
+
+`ALT + F`: Toggle fullscreen (or `F11`)  
+`ALT + G`: Resize window to 1:1 (pixel-perfect)  
+`ALT + W`: Resize window to remove black borders  
+`ALT + LEFT`: Rotate window view left  
+`ALT + RIGHT`: Rotate window view right  
+`ALT + SHIFT + LEFT`: Flip window horizontally  
+`ALT + SHIFT + RIGHT`: Flip window horizontally  
+`ALT + SHIFT + UP`: Flip window vertically  
+`ALT + SHIFT + DOWN`: Flip window vertically  
+
+</details>
+
+<details>
+<summary><b>Stream & Session</b></summary>
+
+`ALT + Q`: Quit / close scrcpy  
+`ALT + Z`: Pause / freeze video playback  
+`ALT + SHIFT + Z`: Resume video playback  
+`ALT + SHIFT + R`: Reset / restart video capture  
+`ALT + I`: Enable/disable FPS counter in terminal  
+
+</details>
+
+<details>
+<summary><b>Clipboard & Input</b></summary>
+
+`ALT + C`: Copy to clipboard (Android 7+)  
+`ALT + X`: Cut to clipboard (Android 7+)  
+`ALT + V`: Sync computer clipboard to device and paste (Android 7+)  
+`ALT + SHIFT + V`: Inject computer clipboard text as raw keystrokes  
+`ALT + K`: Open Android hardware keyboard settings (UHID/AOA mode)  
+`ALT` (tap alone): Release captured mouse cursor (UHID mouse mode)  
+
+</details>
+
+<details>
+<summary><b>Camera Mode</b></summary>
+
+`ALT + T`: Turn camera torch/flashlight on (`--video-source=camera`)  
+`ALT + SHIFT + T`: Turn camera torch/flashlight off  
+
+</details>
+
+<details>
+<summary><b>Mouse & Touch Gestures</b></summary>
+
+`Left-Click`: Tap / Touch  
+`Right-Click`: Back (when screen is on) / Turn screen on (when screen is off)  
+`Middle-Click`: Home  
+`4th Mouse Button`: Multi-tasker (Recent Apps)  
+`5th Mouse Button`: Expand notification panel (double-click for quick settings)  
+`Scroll Wheel`: Scroll vertically / horizontally  
+`CTRL + Left-Click & Drag`: Pinch-to-zoom and rotate from screen center  
+`SHIFT + Left-Click & Drag (Vertical)`: Two-finger vertical tilt/swipe  
+`CTRL + SHIFT + Left-Click & Drag (Horizontal)`: Two-finger horizontal tilt/swipe  
+`Double-Click Window Border`: Remove black borders  
+
+</details>
+
 
 ## Credits
 
